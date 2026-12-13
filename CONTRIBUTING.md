@@ -48,7 +48,7 @@ cd thane-ai-agent
 just build
 
 # Run the full CI gate before pushing
-just ci    # fmt check + lint + tests with -race
+just ci    # Full gate: format, module + generate checks, lint, tests with -race
 
 # Individual steps
 just test        # Tests only
@@ -56,7 +56,7 @@ just lint        # Linter only
 just fmt-check   # Format check only
 ```
 
-All workflows go through `just`. Don't call `gofmt`, `go vet`, or `go test` directly — the justfile is the interface.
+The justfile is the interface: it pins `GOTOOLCHAIN` and runs `go generate` before building or testing, so call `just` rather than `gofmt` or `go vet`. For a tight loop on one package, `go test -race ./internal/foo -run TestBar` is fine after `just generate`; the gate always goes through `just ci`.
 
 ## Commit Messages
 
@@ -75,7 +75,7 @@ chore: update dependencies
 
 ```bash
 just test    # Always runs with -race detector
-just ci      # Full gate: format + lint + test
+just ci      # Full gate (see AGENTS.md)
 ```
 
 ## Questions?
