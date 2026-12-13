@@ -38,7 +38,10 @@ always goes through `just`.
 generated-config freshness, architecture baselines, markdown links, lint,
 OpenAPI lint, and race-enabled tests. Run it before every push. GitHub
 Actions runs the same gate, so anything it would catch you can catch
-first, without a round trip through review.
+first, without a round trip through review. The one local gap: if
+`lychee` is not on your `PATH`, link-check prints a notice and skips
+rather than failing (CI always runs it), so install it
+(`brew install lychee`) if you want a local pass to cover links.
 
 ## What Done Looks Like
 
